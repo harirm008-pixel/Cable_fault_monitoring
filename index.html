@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Underground Cable Fault Detection</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+
+<body>
+
+<header>
+    <h1>UNDERGROUND CABLE FAULT MONITORING</h1>
+    <p>Time Domain Reflectometry Based Fault Detection</p>
+    <span id="modeLabel">Simulation Mode</span>
+</header>
+
+<main>
+
+    <section class="selector">
+        <label>Select Cable Condition:</label>
+        <select id="faultSelect"></select>
+    </section>
+
+    <section class="cards">
+
+        <div class="card">
+            <h3>Detected Fault</h3>
+            <p id="faultType">--</p>
+        </div>
+
+        <div class="card">
+            <h3>Reflection Coefficient</h3>
+            <p id="gammaValue">--</p>
+        </div>
+
+        <div class="card">
+            <h3>Measured Voltage</h3>
+            <p id="voltageValue">--</p>
+        </div>
+
+        <div class="card">
+            <h3>Fault Distance</h3>
+            <p id="distanceValue">--</p>
+        </div>
+
+    </section>
+
+    <section class="panel">
+        <h2>Cable Status</h2>
+        <h3 id="statusBadge">--</h3>
+    </section>
+
+    <section class="panel">
+        <h2>TDR Waveform</h2>
+        <div id="waveformChart"></div>
+        <p id="waveformMessage"></p>
+    </section>
+
+    <section class="panel">
+        <h2>Fault Detection Results</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Actual Condition</th>
+                    <th>Voltage (V)</th>
+                    <th>Gamma</th>
+                    <th>Detected Condition</th>
+                    <th>Distance (m)</th>
+                </tr>
+            </thead>
+
+            <tbody id="resultsTable"></tbody>
+        </table>
+    </section>
+
+    <p class="note">
+        Distance values are illustrative and require validation
+        using actual reflection arrival times.
+    </p>
+
+</main>
+
+<footer>
+    Underground Cable Fault Detection Project
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
